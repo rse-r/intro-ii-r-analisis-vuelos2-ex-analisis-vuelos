@@ -1,0 +1,73 @@
+---
+title: "Analisis"
+format: html
+---
+
+```{r}
+library(dplyr)
+library(ggplot2)
+```
+
+Con la base de datos limpia vamos analizar los datos y responder algunas preguntas. Primero, es importante entender la información de cada columna y que representa cada fila.
+
+
+1. Lee la base de datos limpia y revisa las filas y columnas para asegurarte que todo está en orden y que entendes que información proveen. 
+
+```{r}
+
+```
+
+1.1 Para un vuelo doméstico, si quisieras saber cuantos pasajeros viajaron en el avión ¿qué columna necesitas mirar? Elejí un vuelo y escribí el código necesario para obtener la cantidad de pasajeros que viajaron. Seleccioná las columnas origen, destino, aerolinea_nombre y la columna que corresponde a la cantidad de pasajeros.
+
+```{r}
+
+```
+
+1.2 Si quisiera saber cuantos pasajeros volaron con Aerolineas Argentinas en 2019, que columna debería usar `pasajeros` or `pax`?  Escribi el código necesario para obtener el total de pasajeros en vuelos domésticos para cada aerolinea. Ordená la tabla resultante para que muestre los datos de mayor a menor cantidad de pasajeros.
+
+```{r}
+
+```
+
+2. Que aeropuertos reciben más pasajeros? Generá una tabla que muestre la cantidad de pasajeros que llegan a cada aeropuerto separando vuelos domésticos e internacionales. Ordená los datos para mostrar los aeropuertos mas populares primero. La tabla deberá mostrar una columna para el aeropuerto, una para la cantidad de pasajeros de vuelos domésticos y una tercer columna para la cantidad de pasajeros de vuelos internacionales.
+
+```{r}
+
+```
+
+
+3. Analizar los datos puede ser difícil si no sabemos los códigos asociados a cada aeropuerto. El siguiente código lee una base de datos de aeropuertos internacionales incluyendo 2 tipos de código distinto que se usan para identificarlos, el nombre, la ciudad y el pais donde se ubican. Revisá la tabla que resulta, ¿qué columnas son útiles si tuvieras que unir esta tabla con la tabla que generaste recién?
+
+```{r}
+aeropuertos <- readr::read_delim("https://raw.githubusercontent.com/paocorrales/Visualizacion/main/datos/GlobalAirportDatabase.txt", delim = ":", col_names = FALSE) |> 
+  select(X1:X5, X14:X16) |> 
+  rename("ICAO" = X1, "IATA" = X2, "aeropuerto" = X3, "ciudad" = X4, "pais" = X5, "altitud" = X14, "latitud" = X15, "longuitud" = X16)
+```
+
+3.1 Generá una tabla que muestre la cantidad de pasajeros que viajan a otros paises. Que tipo de moviiento y clasificacion de vuelo tenés que usar la filtrar los movimientos correspondientes?
+
+```{r}
+
+```
+
+
+3.2 Uní esa tabla con tabla de información de aeropuertos. Investigá que sucede con los NAs, ¿para cuantos aeropuertos no tenemos datos? 
+
+```{r}
+
+```
+
+3.3 Ordená la tabla para mostrar los resultados. En la tabla deberan aparecer solo aquellos aeropuertos presentes en la tabla aeropuertos. Deberá incluir además la información de la ciudad, pais y cantidad de pasajeros. Y deberá mostrar los aeropuertos de más a menos popular.
+
+```{r}
+
+```
+
+
+
+4. Para vuelos domésticos, tomá las 6 aerolinas más populares y explorá como cambia la cantidad de pasajeros mes a mes a lo largo del año. Hacé un gráfico de lineas que muestre en el eje x los meses y en el eje y la cantidad de pasajeros en cada mes. Cada linea debe representar una aerolínea.
+
+```{r}
+
+```
+
